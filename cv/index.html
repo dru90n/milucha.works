@@ -6,10 +6,10 @@ html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nama Anda - Frontend Web Developer</title>
   <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --bg-dark: #1f1f1f;
-      --bg-panel: #161616;
       --accent: #42b983;
       --text-main: #d8d8d8;
       --text-muted: #8e8e8e;
@@ -56,8 +56,7 @@ html
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
-    .action-box button,
-    .action-box a {
+    .action-box button {
       background: none;
       border: none;
       color: var(--text-main);
@@ -65,12 +64,10 @@ html
       font-style: italic;
       font-size: 0.85rem;
       cursor: pointer;
-      text-decoration: none;
       transition: color 0.2s;
     }
 
-    .action-box button:hover,
-    .action-box a:hover {
+    .action-box button:hover {
       color: var(--accent);
     }
 
@@ -299,7 +296,7 @@ html
       background: #d8d8d8;
     }
 
-    /* Cards for Education, Experience, Projects, Awards */
+    /* Entries */
     .entry-item {
       margin-bottom: 1.75rem;
       padding-bottom: 1.25rem;
@@ -345,7 +342,62 @@ html
       background: rgba(66, 185, 131, 0.08);
     }
 
-    /* Responsive */
+    /* PDF Export Mode Styling */
+    .pdf-mode {
+      background: #ffffff !important;
+      color: #222222 !important;
+      padding: 20px !important;
+    }
+
+    .pdf-mode .top-actions,
+    .pdf-mode nav,
+    .pdf-mode .divider-track {
+      display: none !important;
+    }
+
+    .pdf-mode .main-grid {
+      grid-template-columns: 220px 1fr !important;
+      gap: 2.5rem !important;
+    }
+
+    .pdf-mode .content-section {
+      display: block !important;
+      margin-bottom: 2rem !important;
+      page-break-inside: avoid;
+    }
+
+    .pdf-mode .page-title {
+      font-size: 1.8rem !important;
+      margin-bottom: 0.75rem !important;
+      border-bottom: 1px solid #dddddd;
+      padding-bottom: 0.25rem;
+    }
+
+    .pdf-mode h2.sub-heading {
+      font-size: 1.25rem !important;
+    }
+
+    .pdf-mode .brand h1 span.first,
+    .pdf-mode .sidebar h3,
+    .pdf-mode .page-title,
+    .pdf-mode h2.sub-heading,
+    .pdf-mode .entry-meta,
+    .pdf-mode .contact-list span {
+      color: #1e7e56 !important;
+    }
+
+    .pdf-mode .brand h1 span.last,
+    .pdf-mode blockquote,
+    .pdf-mode blockquote cite,
+    .pdf-mode .section-text,
+    .pdf-mode .sidebar p,
+    .pdf-mode .contact-list li,
+    .pdf-mode .contact-list a,
+    .pdf-mode .entry-title,
+    .pdf-mode .skill-badge {
+      color: #222222 !important;
+    }
+
     @media (max-width: 820px) {
       .main-grid {
         grid-template-columns: 1fr;
@@ -356,42 +408,20 @@ html
       }
     }
 
-    /* Print Styles */
     @media print {
-      body {
-        background: #ffffff;
-        color: #111111;
-      }
-      .top-actions, nav, .divider-track {
-        display: none !important;
-      }
-      .content-section {
-        display: block !important;
-        margin-bottom: 2rem;
-      }
-      .brand h1 span.first,
-      .sidebar h3,
-      .page-title,
-      h2.sub-heading {
-        color: #1e7e56 !important;
-      }
-      .brand h1 span.last,
-      blockquote,
-      .section-text,
-      .sidebar p,
-      .contact-list li {
-        color: #222222 !important;
-      }
+      body { background: #ffffff; color: #111111; }
+      .top-actions, nav, .divider-track { display: none !important; }
+      .content-section { display: block !important; margin-bottom: 2rem; }
     }
   </style>
 </head>
 <body>
 
-  <div class="wrapper">
+  <div class="wrapper" id="cv-document">
     <!-- Top Right Action Bar -->
-    <div class="top-actions">
+    <div class="top-actions" data-html2canvas-ignore="true">
       <div class="action-box">
-        <a href="cv-anda.pdf" download>Download CV</a>
+        <button id="downloadPdfBtn" onclick="downloadPDF()">Download CV</button>
         <button onclick="window.print()">Print CV</button>
       </div>
     </div>
@@ -403,7 +433,7 @@ html
         <div class="role">Frontend Web Developer</div>
       </div>
 
-      <nav id="mainNav">
+      <nav id="mainNav" data-html2canvas-ignore="true">
         <button class="active" data-target="profile">Profile</button>
         <span class="sep">|</span>
         <button data-target="education">Education</button>
@@ -536,6 +566,7 @@ html
   </div>
 
   <script>
+    // Navigasi Tab
     const navButtons = document.querySelectorAll('#mainNav button');
     const sections = document.querySelectorAll('.content-section');
 
@@ -549,6 +580,30 @@ html
         document.getElementById(targetId).classList.add('active');
       });
     });
+
+    // Fungsi Download Langsung ke PDF
+    function downloadPDF() {
+      const btn = document.getElementById('downloadPdfBtn');
+      const element = document.getElementById('cv-document');
+      const originalText = btn.innerText;
+
+      btn.innerText = 'Membuat PDF...';
+      element.classList.add('pdf-mode');
+
+      const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     'CV-Nama-Lengkap.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        element.classList.remove('pdf-mode');
+        btn.innerText = originalText;
+      });
+    }
   </script>
 </body>
 </html>
+
