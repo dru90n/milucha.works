@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agustino Prayoego - Playback Indonesia</title>
+  <title>Agustinus A. Prayoego - Venue & Entertainment Manager</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
   <style>
@@ -38,7 +39,7 @@
       padding: 0 2rem 4rem;
     }
 
-    /* Top Action Buttons (Download CV | Print CV) */
+    /* Top Action Buttons (Language | Download CV | Print CV) */
     .top-actions {
       display: flex;
       justify-content: flex-end;
@@ -51,8 +52,35 @@
       border-bottom-right-radius: 4px;
       padding: 0.5rem 1.25rem;
       display: flex;
-      gap: 1.5rem;
+      align-items: center;
+      gap: 1.25rem;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding-right: 1.1rem;
+      border-right: 1px solid #444;
+    }
+
+    .lang-switch button {
+      font-style: normal !important;
+      font-size: 0.8rem !important;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .lang-switch button.active-lang {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-switch span {
+      color: #555;
+      font-size: 0.8rem;
     }
 
     .action-box button {
@@ -193,10 +221,10 @@
       color: var(--text-main);
     }
 
-    .contact-list span {
+    .contact-list span.label {
       color: var(--accent);
       display: inline-block;
-      width: 75px;
+      width: 85px;
     }
 
     .contact-list a {
@@ -219,8 +247,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .page-title {
@@ -341,6 +376,15 @@
       background: rgba(66, 185, 131, 0.08);
     }
 
+    /* Bilingual Visibility Logic */
+    body.lang-en [data-lang="id"] {
+      display: none !important;
+    }
+
+    body.lang-id [data-lang="en"] {
+      display: none !important;
+    }
+
     /* PDF Export Mode Styling */
     .pdf-mode {
       background: #ffffff !important;
@@ -381,7 +425,7 @@
     .pdf-mode .page-title,
     .pdf-mode h2.sub-heading,
     .pdf-mode .entry-meta,
-    .pdf-mode .contact-list span {
+    .pdf-mode .contact-list span.label {
       color: #1e7e56 !important;
     }
 
@@ -402,26 +446,51 @@
         grid-template-columns: 1fr;
         gap: 2.5rem;
       }
+
       .sidebar .photo-frame {
         max-width: 260px;
       }
     }
 
     @media print {
-      body { background: #ffffff; color: #111111; }
-      .top-actions, nav, .divider-track { display: none !important; }
-      .content-section { display: block !important; margin-bottom: 2rem; }
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .top-actions,
+      nav,
+      .divider-track {
+        display: none !important;
+      }
+
+      .content-section {
+        display: block !important;
+        margin-bottom: 2rem;
+      }
     }
   </style>
 </head>
-<body>
+
+<body class="lang-en">
 
   <div class="wrapper" id="cv-document">
     <!-- Top Right Action Bar -->
     <div class="top-actions" data-html2canvas-ignore="true">
       <div class="action-box">
-        <button id="downloadPdfBtn" onclick="downloadPDF()">Download CV</button>
-        <button onclick="window.print()">Print CV</button>
+        <div class="lang-switch">
+          <button id="btn-en" class="active-lang" onclick="setLanguage('en')">EN</button>
+          <span>|</span>
+          <button id="btn-id" onclick="setLanguage('id')">ID</button>
+        </div>
+        <button id="downloadPdfBtn" onclick="downloadPDF()">
+          <span data-lang="en">Download CV</span>
+          <span data-lang="id">Unduh CV</span>
+        </button>
+        <button onclick="window.print()">
+          <span data-lang="en">Print CV</span>
+          <span data-lang="id">Cetak CV</span>
+        </button>
       </div>
     </div>
 
@@ -429,22 +498,32 @@
     <header>
       <div class="brand">
         <h1><span class="first">AGUSTINUS</span> <span class="last">A. PRAYOEGO</span></h1>
-        <div class="role">Entertainmet Manager | Disc Jockey</div>
+        <div class="role">
+          <span data-lang="en">Entertainment Manager | Disc Jockey</span>
+          <span data-lang="id">Manajer Venue & Hiburan | Disc Jockey</span>
+        </div>
       </div>
 
       <nav id="mainNav" data-html2canvas-ignore="true">
-        <button class="active" data-target="profile">Profile</button>
+        <button class="active" data-target="profile">
+          <span data-lang="en">Profile</span>
+          <span data-lang="id">Profil</span>
+        </button>
         <span class="sep">|</span>
-        <button data-target="education">Education</button>
+        <button data-target="education">
+          <span data-lang="en">Education</span>
+          <span data-lang="id">Pendidikan</span>
+        </button>
         <span class="sep">|</span>
-        <button data-target="skills">Skills</button>
+        <button data-target="skills">
+          <span data-lang="en">Skills</span>
+          <span data-lang="id">Keahlian</span>
+        </button>
         <span class="sep">|</span>
-        <button data-target="experience">Work Experience</button>
-        <span class="sep">|</span>
-        <button data-target="projects">Featured Projects</button>
-        <--
-		<span class="sep">|</span>
-        <button data-target="awards">Awards</button> --!>
+        <button data-target="experience">
+          <span data-lang="en">Work Experience</span>
+          <span data-lang="id">Pengalaman Kerja</span>
+        </button>
       </nav>
     </header>
 
@@ -457,17 +536,27 @@
           <img src="" alt="Foto Profil" onerror="this.style.display='none'">
         </div>
 
-        <h3>Hello!</h3>
-        <p>
-          I'm passionate about technology and web development, hardworker and a fast-learner with experience building responsive web interfaces and modern digital solutions.
+        <h3>
+          <span data-lang="en">Hello!</span>
+          <span data-lang="id">Halo!</span>
+        </h3>
+        <p data-lang="en">
+          I'm passionate about hospitality and entertainment management, a hardworker and a fast-learner with proven
+          experience as a Venue Manager and a background as a former DJ crafting memorable guest experiences.
+        </p>
+        <p data-lang="id">
+          Saya memiliki ketertarikan mendalam di bidang hospitality dan manajemen hiburan, pekerja keras, serta cepat beradaptasi dengan pengalaman terbukti sebagai Manajer Venue dan latar belakang sebagai mantan DJ dalam menciptakan pengalaman tamu yang berkesan.
         </p>
 
-        <h3>Contact details</h3>
+        <h3>
+          <span data-lang="en">Contact details</span>
+          <span data-lang="id">Kontak</span>
+        </h3>
         <ul class="contact-list">
-          <li><span>Email:</span> <a href="mailto:email@domain.com">email@domain.com</a></li>
-          <li><span>Phone:</span> +62 812 3456 7890</li>
-          <li><span>GitHub:</span> <a href="https://github.com" target="_blank">github.com</a></li>
-          <li><span>Location:</span> Malang, Indonesia</li>
+          <li><span class="label">Email:</span> <a href="mailto:agustino.wu@gmail.com">agustino.wu@gmail.com</a></li>
+          <li><span class="label"><span data-lang="en">Phone:</span><span data-lang="id">Telepon:</span></span> +62 831 6162 1138</li>
+          <li><span class="label">Instagram:</span> <a href="https://instagram.com" target="_blank">@playbackdjs.id</a></li>
+          <li><span class="label"><span data-lang="en">Location:</span><span data-lang="id">Lokasi:</span></span> Malang, Indonesia</li>
         </ul>
       </aside>
 
@@ -475,16 +564,34 @@
       <main>
         <!-- TAB 1: PROFILE -->
         <section id="profile" class="content-section active">
-          <h2 class="page-title">Profile</h2>
+          <h2 class="page-title">
+            <span data-lang="en">Profile</span>
+            <span data-lang="id">Profil</span>
+          </h2>
 
-          <blockquote>
-            "There is no end to education. It is not that you read a book, pass an examination, and finish with education. The whole of life, from the moment you are born to the moment you die, is a process of learning."
-            <cite>Jiddu Krishnamurti.</cite>
+          <blockquote data-lang="en">
+            "Hospitality is almost impossible to teach. It's all about hiring the right people, setting the right
+            rhythm, and creating a space where everyone feels welcome."
+            <cite>Danny Meyer.</cite>
+          </blockquote>
+          <blockquote data-lang="id">
+            "Hospitality hampir tidak mungkin diajarkan begitu saja. Semuanya tentang merekrut orang-orang yang tepat, mengatur ritme yang pas, dan menciptakan ruang di mana setiap orang merasa disambut."
+            <cite>Danny Meyer.</cite>
           </blockquote>
 
-          <h2 class="sub-heading">A few words about me</h2>
-          <p class="section-text">
-            Until now, in my life, I enjoy combining clean visual design with functional code. I consider myself a detail-oriented and adaptable developer with an open mind, always eager to learn new web technologies and collaborate on meaningful projects.
+          <h2 class="sub-heading">
+            <span data-lang="en">A few words about me</span>
+            <span data-lang="id">Tentang Saya</span>
+          </h2>
+          <p class="section-text" data-lang="en">
+            My journey began with a lifelong passion for music since childhood, which led me to start my career as a DJ
+            in 2008. After years of reading crowds and shaping nightlife atmospheres, I transitioned into venue
+            management in 2013. Today, I combine my deep understanding of entertainment and sound with strong
+            operational leadership, detail-oriented planning, and an adaptable mindset to create exceptional guest
+            experiences.
+          </p>
+          <p class="section-text" data-lang="id">
+            Perjalanan saya berawal dari kecintaan terhadap musik sejak kecil, yang membawa saya memulai karier sebagai DJ pada tahun 2008. Setelah bertahun-tahun membaca dinamika pengunjung dan membangun atmosfer hiburan malam, saya beralih ke dunia manajemen venue pada tahun 2013. Kini, saya memadukan pemahaman mendalam tentang hiburan dan tata suara dengan kepemimpinan operasional yang kuat, perencanaan yang teliti, serta pola pikir adaptif untuk menghadirkan pengalaman terbaik bagi setiap tamu.
           </p>
 
           <div class="divider-track">
@@ -494,71 +601,228 @@
             </div>
           </div>
 
-          <h2 class="sub-heading">Philosophy</h2>
-          <p class="section-text">
-            I believe in writing clean, maintainable code and crafting intuitive user experiences that solve real-world problems efficiently.
+          <h2 class="sub-heading">
+            <span data-lang="en">Philosophy</span>
+            <span data-lang="id">Filosofi Kerja</span>
+          </h2>
+          <p class="section-text" data-lang="en">
+            I believe that a great venue runs just like a great musical set—every element, from sound and lighting to
+            staff coordination and service, must work in harmony to create an effortless and memorable experience for
+            every guest.
+          </p>
+          <p class="section-text" data-lang="id">
+            Saya percaya bahwa sebuah venue yang hebat berjalan layaknya sebuah set musik yang solid—setiap elemen, mulai dari tata suara dan pencahayaan hingga koordinasi tim dan pelayanan, harus bekerja selaras untuk menciptakan pengalaman yang nyaman dan tak terlupakan bagi setiap tamu.
           </p>
         </section>
 
         <!-- TAB 2: EDUCATION -->
         <section id="education" class="content-section">
-          <h2 class="page-title">Education</h2>
+          <h2 class="page-title">
+            <span data-lang="en">Education</span>
+            <span data-lang="id">Pendidikan</span>
+          </h2>
           <div class="entry-item">
             <div class="entry-header">
-              <span class="entry-title">S1 Teknik Informatika / Sistem Informasi</span>
-              <span class="entry-meta">2020 – 2024</span>
+              <span class="entry-title">
+                <span data-lang="en">Bachelor's Degree in Informatics Engineering / Information Systems</span>
+                <span data-lang="id">S1 Teknik Informatika / Sistem Informasi</span>
+              </span>
+              <span class="entry-meta">1996 – 2001</span>
             </div>
-            <p class="section-text">Nama Universitas — Fokus pada pengembangan web, rekayasa perangkat lunak, dan antarmuka pengguna.</p>
+            <p class="section-text" data-lang="en">University of Surabaya (UBAYA) — Focused on web development, software engineering, and user interfaces.</p>
+            <p class="section-text" data-lang="id">Universitas Surabaya (UBAYA) — Fokus pada pengembangan web, rekayasa perangkat lunak, dan antarmuka pengguna.</p>
+          </div>
+          <div class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">
+                <span data-lang="en">Disc Jockey Course</span>
+                <span data-lang="id">Kursus Profesional Disc Jockey</span>
+              </span>
+              <span class="entry-meta">2008</span>
+            </div>
+            <p class="section-text" data-lang="en">DSX DJ School Surabaya — Specialized in House, Progressive, and Trance genres.</p>
+            <p class="section-text" data-lang="id">DSX DJ School Surabaya — Fokus pada genre House, Progressive, dan Trance.</p>
           </div>
         </section>
 
         <!-- TAB 3: SKILLS -->
         <section id="skills" class="content-section">
-          <h2 class="page-title">Skills</h2>
-          <h2 class="sub-heading">Frontend & Tools</h2>
-          <div class="skills-wrap">
-            <span class="skill-badge">HTML5</span>
-            <span class="skill-badge">CSS3 / Flexbox / Grid</span>
-            <span class="skill-badge">JavaScript (ES6+)</span>
-            <span class="skill-badge">Responsive Web Design</span>
-            <span class="skill-badge">Git & GitHub</span>
-            <span class="skill-badge">UI/UX Prototyping</span>
+          <h2 class="page-title">
+            <span data-lang="en">Skills</span>
+            <span data-lang="id">Keahlian</span>
+          </h2>
+
+          <h2 class="sub-heading">
+            <span data-lang="en">Venue & Hospitality Operations</span>
+            <span data-lang="id">Operasional Venue & Hospitality</span>
+          </h2>
+          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="en">
+            <span class="skill-badge">Venue Operations Management</span>
+            <span class="skill-badge">Team Leadership & Scheduling</span>
+            <span class="skill-badge">Event Planning & Execution</span>
+            <span class="skill-badge">Guest Experience & Crowd Flow</span>
+            <span class="skill-badge">Budgeting & Cost Control</span>
+            <span class="skill-badge">Vendor Coordination</span>
+          </div>
+          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="id">
+            <span class="skill-badge">Manajemen Operasional Venue</span>
+            <span class="skill-badge">Kepemimpinan Tim & Penjadwalan</span>
+            <span class="skill-badge">Perencanaan & Eksekusi Acara</span>
+            <span class="skill-badge">Pengalaman Tamu & Alur Pengunjung</span>
+            <span class="skill-badge">Penganggaran & Kontrol Biaya</span>
+            <span class="skill-badge">Koordinasi Vendor & Pemasok</span>
+          </div>
+
+          <h2 class="sub-heading">
+            <span data-lang="en">Entertainment, Talent & Partnerships</span>
+            <span data-lang="id">Hiburan, Talent & Kemitraan</span>
+          </h2>
+          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="en">
+            <span class="skill-badge">Talent Scouting & Booking</span>
+            <span class="skill-badge">Sponsorship & Brand Negotiation</span>
+            <span class="skill-badge">Music Programming & Curation</span>
+            <span class="skill-badge">Sound & Stage Production</span>
+            <span class="skill-badge">Event Promotion & Networking</span>
+          </div>
+          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="id">
+            <span class="skill-badge">Rekrutmen & Penjadwalan Talent</span>
+            <span class="skill-badge">Negosiasi Sponsor & Brand</span>
+            <span class="skill-badge">Kurasi & Pemrograman Musik</span>
+            <span class="skill-badge">Produksi Tata Suara & Panggung</span>
+            <span class="skill-badge">Promosi Acara & Jejaring</span>
+          </div>
+
+          <h2 class="sub-heading">
+            <span data-lang="en">Digital & Technical Tools</span>
+            <span data-lang="id">Perangkat Digital & Teknis</span>
+          </h2>
+          <div class="skills-wrap" data-lang="en">
+            <span class="skill-badge">Web Design (HTML5 & CSS3)</span>
+            <span class="skill-badge">Digital Event Promotion</span>
+            <span class="skill-badge">POS & Inventory Systems</span>
+          </div>
+          <div class="skills-wrap" data-lang="id">
+            <span class="skill-badge">Desain Web (HTML5 & CSS3)</span>
+            <span class="skill-badge">Promosi Acara Digital</span>
+            <span class="skill-badge">Sistem Kasir (POS) & Inventaris</span>
           </div>
         </section>
 
         <!-- TAB 4: WORK EXPERIENCE -->
         <section id="experience" class="content-section">
-          <h2 class="page-title">Work Experience</h2>
-          <div class="entry-item">
-            <div class="entry-header">
-              <span class="entry-title">Frontend Web Developer — Nama Perusahaan</span>
-              <span class="entry-meta">2024 – Sekarang</span>
-            </div>
-            <p class="section-text">Mengembangkan landing page responsif, mengoptimalkan performa halaman web, serta berkolaborasi dalam pengelolaan repositori kode.</p>
-          </div>
-        </section>
+          <h2 class="page-title">
+            <span data-lang="en">Work Experience</span>
+            <span data-lang="id">Pengalaman Kerja</span>
+          </h2>
 
-        <!-- TAB 5: FEATURED PROJECTS -->
-        <section id="projects" class="content-section">
-          <h2 class="page-title">Featured Projects</h2>
           <div class="entry-item">
             <div class="entry-header">
-              <span class="entry-title">Personal Portfolio Website</span>
-              <span class="entry-meta">HTML • CSS • JS</span>
+              <span class="entry-title">General Manager — Muses Lounge & KTV</span>
+              <span class="entry-meta">2023 – 2024</span>
             </div>
-            <p class="section-text">Website portofolio interaktif bergaya gelap yang di-hosting langsung menggunakan GitHub Pages.</p>
+            <p class="section-text" data-lang="en">
+              Jl. Bukit Darmo Boulevard, Lenmarc Mall GF A2 (West Lobby), Surabaya.<br>
+              Directed overall venue operations, hospitality standards, staff leadership, talent programming, and
+              promotional strategies to drive revenue and elevate guest experience.
+            </p>
+            <p class="section-text" data-lang="id">
+              Jl. Bukit Darmo Boulevard, Lenmarc Mall GF A2 (West Lobby), Surabaya.<br>
+              Memimpin keseluruhan operasional venue, standar layanan hospitality, kepemimpinan staf, pemrograman talent, serta strategi promosi untuk meningkatkan pendapatan dan kepuasan tamu.
+            </p>
           </div>
-        </section>
 
-        <!-- TAB 6: AWARDS -->
-        <section id="awards" class="content-section">
-          <h2 class="page-title">Awards</h2>
           <div class="entry-item">
             <div class="entry-header">
-              <span class="entry-title">Juara / Sertifikasi Kompetensi Web</span>
-              <span class="entry-meta">2024</span>
+              <span class="entry-title">Founder & Managing Director — Playback Indonesia & Playgirls Models</span>
+              <span class="entry-meta">2016 – 2025</span>
             </div>
-            <p class="section-text">Penghargaan atau sertifikasi terkait pengembangan antarmuka web modern.</p>
+            <p class="section-text" data-lang="en">
+              Founded and managed independent entertainment and talent agencies specializing in talent scouting, event
+              curation, model and DJ management, and brand sponsorship negotiations across multiple cities.
+            </p>
+            <p class="section-text" data-lang="id">
+              Mendirikan dan mengelola agensi hiburan serta manajemen talent independen yang berfokus pada pencarian bakat, kurasi acara, manajemen model dan DJ, serta negosiasi sponsor brand di berbagai kota.
+            </p>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">Operational Manager — X-Nine Club</span>
+              <span class="entry-meta">2015 – 2016</span>
+            </div>
+            <p class="section-text" data-lang="en">
+              Jl. Imam Bonjol No. 30, Ambon, Maluku.<br>
+              Oversaw daily nightlife club operations, floor management, entertainment scheduling, vendor coordination,
+              and team performance.
+            </p>
+            <p class="section-text" data-lang="id">
+              Jl. Imam Bonjol No. 30, Ambon, Maluku.<br>
+              Mengawasi operasional harian klub malam, manajemen lantai (floor management), penjadwalan hiburan, koordinasi vendor, serta performa tim.
+            </p>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">Operational Manager — Venice Club & KTV (Triple X)</span>
+              <span class="entry-meta">2013 – 2015</span>
+            </div>
+            <p class="section-text" data-lang="en">
+              Jl. Rantai Damai, Kupang, Nusa Tenggara Timur.<br>
+              Managed end-to-end club and KTV operations, staff training, event execution, sound and lighting standards,
+              and customer satisfaction.
+            </p>
+            <p class="section-text" data-lang="id">
+              Jl. Rantai Damai, Kupang, Nusa Tenggara Timur.<br>
+              Mengelola operasional klub dan KTV secara menyeluruh, pelatihan staf, eksekusi acara, standar tata suara dan pencahayaan, serta kepuasan pelanggan.
+            </p>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">Music Director & DJ — Heinrich Event Organizer</span>
+              <span class="entry-meta">2008 – 2013</span>
+            </div>
+            <p class="section-text" data-lang="en">
+              Surabaya, East Java.<br>
+              Curated musical concepts, directed audio production, and performed as a featured DJ for corporate events,
+              private parties, and nightlife showcases.
+            </p>
+            <p class="section-text" data-lang="id">
+              Surabaya, Jawa Timur.<br>
+              Menyusun konsep musik, mengarahkan produksi audio, serta tampil sebagai DJ utama untuk acara korporat, pesta privat, dan pertunjukan hiburan malam.
+            </p>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">Assistant Manager & DJ — Twin Tower Lounge</span>
+              <span class="entry-meta">2010 – 2012</span>
+            </div>
+            <p class="section-text" data-lang="en">
+              Jl. Kalisari III No. 2, Surabaya.<br>
+              Assisted in daily lounge management, shift supervision, and entertainment programming while maintaining
+              resident DJ duties.
+            </p>
+            <p class="section-text" data-lang="id">
+              Jl. Kalisari III No. 2, Surabaya.<br>
+              Membantu manajemen operasional harian lounge, pengawasan shift, dan penyusunan program hiburan sembari menjalankan tugas sebagai resident DJ.
+            </p>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">Resident DJ — Twin Tower Lounge</span>
+              <span class="entry-meta">2008 – 2010</span>
+            </div>
+            <p class="section-text" data-lang="en">
+              Jl. Kalisari III No. 2, Surabaya.<br>
+              Delivered live DJ performances, curated nightly playlists, and built strong crowd engagement and venue
+              ambiance.
+            </p>
+            <p class="section-text" data-lang="id">
+              Jl. Kalisari III No. 2, Surabaya.<br>
+              Menampilkan pertunjukan DJ secara langsung, menyusun daftar putar musik malam hari, serta membangun interaksi pengunjung dan suasana lounge.
+            </p>
           </div>
         </section>
       </main>
@@ -566,6 +830,18 @@
   </div>
 
   <script>
+    let currentLang = 'en';
+
+    // Fungsi Ganti Bahasa (EN / ID)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-en').classList.toggle('active-lang', lang === 'en');
+      document.getElementById('btn-id').classList.toggle('active-lang', lang === 'id');
+    }
+
     // Navigasi Tab
     const navButtons = document.querySelectorAll('#mainNav button');
     const sections = document.querySelectorAll('.content-section');
@@ -581,29 +857,29 @@
       });
     });
 
-    // Fungsi Download Langsung ke PDF
+    // Fungsi Download Langsung ke PDF sesuai bahasa yang aktif
     function downloadPDF() {
       const btn = document.getElementById('downloadPdfBtn');
       const element = document.getElementById('cv-document');
-      const originalText = btn.innerText;
+      const originalHTML = btn.innerHTML;
 
-      btn.innerText = 'Membuat PDF...';
+      btn.innerText = currentLang === 'id' ? 'Membuat PDF...' : 'Generating PDF...';
       element.classList.add('pdf-mode');
 
       const opt = {
-        margin:       [10, 10, 10, 10],
-        filename:     'CV-Nama-Lengkap.pdf',
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        margin: [10, 10, 10, 10],
+        filename: currentLang === 'id' ? 'CV-Agustinus-A-Prayoego-ID.pdf' : 'CV-Agustinus-A-Prayoego-EN.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       html2pdf().set(opt).from(element).save().then(() => {
         element.classList.remove('pdf-mode');
-        btn.innerText = originalText;
+        btn.innerHTML = originalHTML;
       });
     }
   </script>
 </body>
-</html>
 
+</html>
