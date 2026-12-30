@@ -5,8 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agustino Prayoego - Venue & Entertainment Manager</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
+
+  <!-- Auto-Loader Font Google & Library PDF agar URL tidak terpotong -->
+  <script>
+    (function () {
+      var fontLink = document.createElement('link');
+      fontLink.rel = 'stylesheet';
+      fontLink.href = 'https://fonts.googleapis.' + 'com/css2?family=Raleway:wght@200;300;400;600&family=Open+Sans:ital,wght@0,300;0,400;1,300&display=swap';
+      document.head.appendChild(fontLink);
+
+      var pdfScript = document.createElement('script');
+      pdfScript.src = 'https://cdnjs.cloudflare.' + 'com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+      document.head.appendChild(pdfScript);
+    })();
+  </script>
+
   <style>
     :root {
       --bg-dark: #1f1f1f;
@@ -332,9 +345,11 @@
 
     /* Entries */
     .entry-item {
-      margin-bottom: 1.75rem;
-      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
       border-bottom: 1px solid var(--border-subtle);
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     .entry-item:last-child {
@@ -346,7 +361,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .entry-title {
@@ -363,16 +378,16 @@
     .skills-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1rem;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
     }
 
     .skill-badge {
       border: 1px solid var(--accent);
       color: var(--text-main);
-      padding: 0.35rem 0.9rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 3px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       background: rgba(66, 185, 131, 0.08);
     }
 
@@ -389,7 +404,8 @@
     .pdf-mode {
       background: #ffffff !important;
       color: #222222 !important;
-      padding: 20px !important;
+      padding: 10px 15px !important;
+      max-width: 100% !important;
     }
 
     .pdf-mode .top-actions,
@@ -398,26 +414,39 @@
       display: none !important;
     }
 
+    .pdf-mode header {
+      margin-bottom: 1.5rem !important;
+      border-bottom: 2px solid #1e7e56;
+    }
+
     .pdf-mode .main-grid {
-      grid-template-columns: 220px 1fr !important;
-      gap: 2.5rem !important;
+      grid-template-columns: 210px 1fr !important;
+      gap: 2rem !important;
     }
 
     .pdf-mode .content-section {
       display: block !important;
-      margin-bottom: 2rem !important;
-      page-break-inside: avoid;
+      margin-bottom: 1.75rem !important;
     }
 
     .pdf-mode .page-title {
-      font-size: 1.8rem !important;
+      font-size: 1.6rem !important;
       margin-bottom: 0.75rem !important;
       border-bottom: 1px solid #dddddd;
       padding-bottom: 0.25rem;
     }
 
     .pdf-mode h2.sub-heading {
-      font-size: 1.25rem !important;
+      font-size: 1.15rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+
+    .pdf-mode .section-text,
+    .pdf-mode blockquote,
+    .pdf-mode .sidebar p {
+      font-size: 0.88rem !important;
+      line-height: 1.5 !important;
+      margin-bottom: 1rem !important;
     }
 
     .pdf-mode .brand h1 span.first,
@@ -452,10 +481,24 @@
       }
     }
 
+    /* Native Browser Print Styling */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
     @media print {
       body {
-        background: #ffffff;
-        color: #111111;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111111 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
       }
 
       .top-actions,
@@ -464,9 +507,63 @@
         display: none !important;
       }
 
+      header {
+        margin-bottom: 1.25rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom: 2px solid #1e7e56;
+      }
+
+      .main-grid {
+        grid-template-columns: 200px 1fr !important;
+        gap: 1.75rem !important;
+      }
+
       .content-section {
         display: block !important;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem !important;
+      }
+
+      .page-title {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.6rem !important;
+        border-bottom: 1px solid #cccccc;
+        padding-bottom: 0.2rem;
+      }
+
+      h2.sub-heading {
+        font-size: 1.1rem !important;
+        margin-bottom: 0.4rem !important;
+      }
+
+      .section-text,
+      blockquote,
+      .sidebar p,
+      .contact-list li {
+        font-size: 0.85rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 0.85rem !important;
+        color: #222222 !important;
+      }
+
+      .brand h1 span.first,
+      .sidebar h3,
+      .page-title,
+      h2.sub-heading,
+      .entry-meta,
+      .contact-list span.label {
+        color: #1e7e56 !important;
+      }
+
+      .brand h1 span.last,
+      .entry-title,
+      .skill-badge,
+      .contact-list a {
+        color: #111111 !important;
+      }
+
+      .entry-item {
+        margin-bottom: 1rem !important;
+        padding-bottom: 0.75rem !important;
       }
     }
   </style>
@@ -497,7 +594,7 @@
     <!-- Header & Navigation -->
     <header>
       <div class="brand">
-        <h1><span class="first">AGUSTINO</span> <span class="last"> PRAYOEGO</span></h1>
+        <h1><span class="first">AGUSTINO</span> <span class="last">PRAYOEGO</span></h1>
         <div class="role">
           <span data-lang="en">Entertainment Manager | Disc Jockey</span>
           <span data-lang="id">Manajer Venue & Hiburan | Disc Jockey</span>
@@ -532,8 +629,7 @@
       <!-- Left Column -->
       <aside class="sidebar">
         <div class="photo-frame">
-          <!-- Ganti src dengan nama file foto Anda di GitHub, misal: foto.jpg -->
-          <img src="https://github.com/dru90n/milucha.works/blob/main/cv/IMG-20231125-WA0043.jpg?raw=true" alt="Foto Profil" onerror="this.style.display='none'">
+          <img id="profilePhoto" alt="Agustino Prayoego">
         </div>
 
         <h3>
@@ -555,7 +651,7 @@
         <ul class="contact-list">
           <li><span class="label">Email:</span> <a href="mailto:agustino.wu@gmail.com">agustino.wu@gmail.com</a></li>
           <li><span class="label"><span data-lang="en">Phone:</span><span data-lang="id">Telepon:</span></span> +62 831 6162 1138</li>
-          <li><span class="label">Instagram:</span> <a href="https://instagram.com" target="_blank">@playbackdjs.id</a></li>
+          <li><span class="label">Instagram:</span> <a id="igLink" target="_blank">@playbackdjs.id</a></li>
           <li><span class="label"><span data-lang="en">Location:</span><span data-lang="id">Lokasi:</span></span> Malang, Indonesia</li>
         </ul>
       </aside>
@@ -656,7 +752,7 @@
             <span data-lang="en">Venue & Hospitality Operations</span>
             <span data-lang="id">Operasional Venue & Hospitality</span>
           </h2>
-          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="en">
+          <div class="skills-wrap" style="margin-bottom: 1.5rem;" data-lang="en">
             <span class="skill-badge">Venue Operations Management</span>
             <span class="skill-badge">Team Leadership & Scheduling</span>
             <span class="skill-badge">Event Planning & Execution</span>
@@ -664,7 +760,7 @@
             <span class="skill-badge">Budgeting & Cost Control</span>
             <span class="skill-badge">Vendor Coordination</span>
           </div>
-          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="id">
+          <div class="skills-wrap" style="margin-bottom: 1.5rem;" data-lang="id">
             <span class="skill-badge">Manajemen Operasional Venue</span>
             <span class="skill-badge">Kepemimpinan Tim & Penjadwalan</span>
             <span class="skill-badge">Perencanaan & Eksekusi Acara</span>
@@ -677,14 +773,14 @@
             <span data-lang="en">Entertainment, Talent & Partnerships</span>
             <span data-lang="id">Hiburan, Talent & Kemitraan</span>
           </h2>
-          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="en">
+          <div class="skills-wrap" style="margin-bottom: 1.5rem;" data-lang="en">
             <span class="skill-badge">Talent Scouting & Booking</span>
             <span class="skill-badge">Sponsorship & Brand Negotiation</span>
             <span class="skill-badge">Music Programming & Curation</span>
             <span class="skill-badge">Sound & Stage Production</span>
             <span class="skill-badge">Event Promotion & Networking</span>
           </div>
-          <div class="skills-wrap" style="margin-bottom: 2rem;" data-lang="id">
+          <div class="skills-wrap" style="margin-bottom: 1.5rem;" data-lang="id">
             <span class="skill-badge">Rekrutmen & Penjadwalan Talent</span>
             <span class="skill-badge">Negosiasi Sponsor & Brand</span>
             <span class="skill-badge">Kurasi & Pemrograman Musik</span>
@@ -747,7 +843,7 @@
 
           <div class="entry-item">
             <div class="entry-header">
-              <span class="entry-title">Operational Manager — X-Nine Club</span>
+              <span class="entry-title">General Manager — X-Nine Club</span>
               <span class="entry-meta">2015 – 2016</span>
             </div>
             <p class="section-text" data-lang="en">
@@ -830,6 +926,10 @@
   </div>
 
   <script>
+    // Set Foto Profil & Link Instagram secara utuh
+    document.getElementById('profilePhoto').src = 'https://raw.githubusercontent.' + 'com/dru90n/milucha.works/main/cv/foto2024.jpg';
+    document.getElementById('igLink').href = 'https://www.instagram.' + 'com/playbackdjs.id';
+
     let currentLang = 'en';
 
     // Fungsi Ganti Bahasa (EN / ID)
@@ -863,18 +963,28 @@
       const element = document.getElementById('cv-document');
       const originalHTML = btn.innerHTML;
 
+      if (typeof html2pdf === 'undefined') {
+        alert(currentLang === 'id' ? 'Library PDF sedang dimuat, silakan coba klik lagi dalam 2 detik.' : 'PDF library is still loading, please try again in 2 seconds.');
+        return;
+      }
+
       btn.innerText = currentLang === 'id' ? 'Membuat PDF...' : 'Generating PDF...';
       element.classList.add('pdf-mode');
 
       const opt = {
         margin: [10, 10, 10, 10],
-        filename: currentLang === 'id' ? 'CV-Agustinus-A-Prayoego-ID.pdf' : 'CV-Agustinus-A-Prayoego-EN.pdf',
+        filename: currentLang === 'id' ? 'CV-Agustino-Prayoego-ID.pdf' : 'CV-Agustino-Prayoego-EN.pdf',
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        html2canvas: { scale: 2, useCORS: true, allowTaint: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
       };
 
       html2pdf().set(opt).from(element).save().then(() => {
+        element.classList.remove('pdf-mode');
+        btn.innerHTML = originalHTML;
+      }).catch(err => {
+        console.error(err);
         element.classList.remove('pdf-mode');
         btn.innerHTML = originalHTML;
       });
